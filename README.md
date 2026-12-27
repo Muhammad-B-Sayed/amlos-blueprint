@@ -4,15 +4,17 @@ I built this proof of concept for Canon Canada's challenge at the 2026 Brampton 
 
 My test case was an ultrasound lesson. A trainee watching from another campus needs to see how the instructor holds the probe. A camera might capture the entire room and still leave the trainee guessing where to put their thumb.
 
-![The builder flags a close-up that would be too small and offers two ways to fix it](docs/images/camera-preview.jpg)
+[**Download the full demo**](https://github.com/Muhammad-B-Sayed/amlos-blueprint/releases/download/demo/amlos-blueprint-hackathon-demo.mp4) · 2:26 · 1080p at 60 fps · 84 MB · [Chapter guide](https://github.com/Muhammad-B-Sayed/amlos-blueprint/releases/tag/demo)
 
-The AI drafts a plan for the room and the screens people will use. Code checks the plan against the camera's lens and movement limits. In the sample lab, the hand would occupy just 185 pixels across a tile that calls for 960. Zooming the second camera to 12× gives the hand 2,190 pixels without losing the wide shot.
+[![Preview of the camera fix, 3D room editor and trainer and trainee screens. Click to download the full demo.](docs/images/demo.webp)](https://github.com/Muhammad-B-Sayed/amlos-blueprint/releases/download/demo/amlos-blueprint-hackathon-demo.mp4)
+
+The AI drafts a plan for the room and the screens people will use. Code checks the plan against the camera's lens and movement limits. In the sample lab, the hand would occupy just 185 pixels across a tile that calls for 960. Zooming the second camera to 12× gives the hand 2,190 pixels without losing the wide shot. [View the original framing at full size](docs/images/camera-preview.jpg).
 
 A reviewer can inspect the assumptions, sign off and export the plan. The trainer and trainees then use two screens driven by that same plan. Neither screen needs a model call.
 
 Teams didn't have access to the AMLOS SDK. The prototype simulates Camera, Hub and Edge, and uses illustrations in place of live feeds. It doesn't connect to camera hardware or deploy an AMLOS installation.
 
-## Try the demo
+## Run the demo locally
 
 Use Node.js 22.12 or newer and npm. Run these commands in the project directory.
 
