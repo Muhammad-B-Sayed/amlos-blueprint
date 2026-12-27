@@ -1,0 +1,321 @@
+/* Simulated video tile motion. All animations are pure CSS transforms/opacity
+   on GPU-composited SVG groups so up to ten tiles stay smooth without JS timers. */
+
+.sim-tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* Ultrasound probe hand rocking slowly over the practice model (5.6s cycle) */
+@keyframes sim-probe-rock {
+  0%, 100% {
+    transform: translate(-11px, 0.5px) rotate(-8.5deg);
+  }
+  50% {
+    transform: translate(11px, 0.5px) rotate(8.5deg);
+  }
+}
+
+@keyframes sim-probe-shadow {
+  0%, 100% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+/* Ultrasound scan anatomy & speckle locked to the same 5.6s cycle */
+@keyframes sim-scan-shallow {
+  0%, 100% {
+    transform: translate(10px, -1.5px) rotate(2.8deg);
+  }
+  50% {
+    transform: translate(-10px, 1.5px) rotate(-2.8deg);
+  }
+}
+
+@keyframes sim-scan-deep {
+  0%, 100% {
+    transform: translate(17px, -1px);
+  }
+  50% {
+    transform: translate(-17px, 1px);
+  }
+}
+
+@keyframes sim-scan-speckle-drift {
+  0%, 100% {
+    transform: translate(7px, -1px);
+  }
+  50% {
+    transform: translate(-7px, 1px);
+  }
+}
+
+@keyframes sim-scan-shimmer {
+  0%, 100% {
+    opacity: 0.34;
+  }
+  25% {
+    opacity: 0.46;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  75% {
+    opacity: 0.44;
+  }
+}
+
+/* Room view subtle trainer probe motion & console glow */
+@keyframes sim-room-arm {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+/* See-through presenter gentle posture drift in front of boards */
+@keyframes sim-ghost-sway {
+  0%, 100% {
+    transform: translate(-4px, 0px);
+  }
+  50% {
+    transform: translate(5px, 1.5px);
+  }
+}
+
+/* Calm breathing & subtle framing presence for trainer / lecturer */
+@keyframes sim-breathe {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-0.7deg);
+  }
+  50% {
+    transform: translate(1.2px, -1.8px) rotate(0.7deg);
+  }
+}
+
+/* Slide angle indicator subtle sweep */
+@keyframes sim-slide-tilt {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Lab bench LED pulse & scope trace drift */
+@keyframes sim-led-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sim-bench-probe {
+  0%, 100% {
+    transform: translate(-5px, -3px) rotate(-3.5deg);
+  }
+  50% {
+    transform: translate(4px, 2px) rotate(2.5deg);
+  }
+}
+
+/* Instrument oscilloscope phase sweep */
+@keyframes sim-wave-shift {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-44px);
+  }
+}
+
+/* Mock-up studio specular glint */
+@keyframes sim-glint-sweep {
+  0%, 100% {
+    transform: translateX(-14px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(14px);
+    opacity: 0.78;
+  }
+}
+
+/* CAD 3D cross-section inspection plane */
+@keyframes sim-cad-scan {
+  0%, 100% {
+    transform: translate(-14px, 7px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(16px, -8px);
+    opacity: 0.72;
+  }
+}
+
+/* Test chart live cursor sweep */
+@keyframes sim-chart-cursor {
+  0%, 100% {
+    transform: translateX(-52px);
+  }
+  50% {
+    transform: translateX(52px);
+  }
+}
+
+/* Bind animations ONLY when animated={true} */
+.sim-tile--animated .sim-anim-probe {
+  animation: sim-probe-rock 5.6s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-probe-shadow {
+  animation: sim-probe-shadow 5.6s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-scan-shallow {
+  animation: sim-scan-shallow 5.6s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-scan-deep {
+  animation: sim-scan-deep 5.6s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-scan-speckle {
+  animation: sim-scan-speckle-drift 5.6s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-scan-shimmer {
+  animation: sim-scan-shimmer 1.4s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-room-arm {
+  animation: sim-room-arm 5.6s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-ghost {
+  animation: sim-ghost-sway 7.4s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-breathe {
+  animation: sim-breathe 6.4s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-slide-tilt {
+  animation: sim-slide-tilt 5.6s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-led {
+  animation: sim-led-pulse 2.8s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-bench-probe {
+  animation: sim-bench-probe 5.2s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-wave {
+  animation: sim-wave-shift 3.2s linear infinite;
+}
+
+.sim-tile--animated .sim-anim-glint {
+  animation: sim-glint-sweep 6.2s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-cad-scan {
+  animation: sim-cad-scan 6.4s ease-in-out infinite;
+}
+
+.sim-tile--animated .sim-anim-chart-cursor {
+  animation: sim-chart-cursor 6.4s ease-in-out infinite;
+}
+
+/* Respect reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  .sim-tile,
+  .sim-tile * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A blurry SimTile already draws its own low-resolution look. If the TileFrame also
+   carries .blurry, cancel the frame's CSS blur so the picture is not blurred twice. */
+.tile.blurry > svg.sim-tile--blurry {
+  filter: none;
+  transform: none;
+}
+
+/* pH meter reading drifting between two values (a cheap cross-fade, no text swaps) */
+@keyframes sim-ph-a {
+  0%, 42%, 100% {
+    opacity: 1;
+  }
+  50%, 92% {
+    opacity: 0;
+  }
+}
+
+@keyframes sim-ph-b {
+  0%, 42%, 100% {
+    opacity: 0;
+  }
+  50%, 92% {
+    opacity: 1;
+  }
+}
+
+.sim-tile--animated .sim-anim-ph-a {
+  animation: sim-ph-a 5s steps(1, end) infinite;
+}
+
+.sim-tile--animated .sim-anim-ph-b {
+  animation: sim-ph-b 5s steps(1, end) infinite;
+}
+
+/* Burette drip falling into the flask (titration bench and hands) */
+@keyframes sim-drip {
+  0%, 55% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  95% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(17px);
+    opacity: 0;
+  }
+}
+
+/* Flask swirled by hand: a small rock about the flask's base */
+@keyframes sim-swirl {
+  0%, 100% {
+    transform: rotate(-3deg) translateX(-2px);
+  }
+  50% {
+    transform: rotate(3deg) translateX(2px);
+  }
+}
+
+.sim-tile--animated .sim-anim-drip {
+  animation: sim-drip 2.2s ease-in infinite;
+}
+
+.sim-tile--animated .sim-anim-swirl {
+  animation: sim-swirl 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}

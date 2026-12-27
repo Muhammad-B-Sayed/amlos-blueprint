@@ -1,0 +1,51 @@
+/* The viewer grid. Fills its container; with no height to fill it keeps 16:9. */
+.vgrid { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; aspect-ratio: 16 / 9; }
+.vgrid.live { flex: 1; aspect-ratio: auto; }
+.vgrid.preview .tile .name { font-size: 12px; left: 4px; bottom: 4px; padding: 1px 5px; }
+.vgrid.preview .tile .tag { font-size: 11.5px; padding: 1px 5px; }
+.vgrid { --logo-w: clamp(104px, 9vw, 176px); }
+.vgrid.preview { --logo-w: 64px; }
+
+.vcell { position: absolute; min-width: 0; min-height: 0; border-radius: var(--radius); transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease; }
+@media (prefers-reduced-motion: reduce) { .vcell { transition: none; } }
+.vcell.large::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 0 0 2px var(--blue) inset; pointer-events: none; z-index: 2; }
+.vcell > .tile { position: absolute; inset: 0; }
+.vcell.movable { cursor: grab; }
+.vcell.dragging { opacity: .45; }
+.vcell.drop::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 0 0 3px var(--blue) inset; background: rgba(47,109,246,.12); pointer-events: none; z-index: 2; }
+.vcell .tile .tags { z-index: 1; flex-wrap: wrap; right: 70px; }
+.vcell .tile .swap, .vcell .tile .badge { z-index: 1; }
+
+.vg-enlarge { position: absolute; right: 6px; bottom: 6px; z-index: 1; display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(0,0,0,.62); padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+.vg-enlarge:hover { background: var(--blue); }
+
+.vg-menu { position: absolute; right: 6px; top: 32px; z-index: 3; min-width: 150px; background: var(--bar); border: 1px solid var(--line); border-radius: 8px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; flex-direction: column; }
+.vg-menu-h { color: var(--dim); font-size: 11px; padding: 4px 8px 2px; }
+.vg-menu button { border: 0; background: none; text-align: left; padding: 6px 8px; border-radius: 6px; font-size: 12.5px; display: flex; justify-content: space-between; gap: 10px; }
+.vg-menu button:hover:not([disabled]) { background: var(--hover); }
+.vg-menu button[disabled] { cursor: default; color: var(--dim); }
+.vg-menu small { color: var(--dim); font-size: 11px; }
+
+/* The picture inside a tile (LivePicture). Zoom nudges scale it smoothly; refocus blurs it from script. */
+.vg-pic { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.vg-pic-box { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.vg-pic-lens, .vg-pic-fill { position: absolute; inset: 0; }
+.vg-pic-lens { transition: transform .6s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.vg-pic-fill { filter: blur(10px) brightness(.55); transform: scale(1.15); }
+.vg-pic svg { display: block; width: 100%; height: 100%; }
+/* A tile of an odd shape shows its whole 16:9 picture on the dark stage instead of a narrow crop. */
+.vg-pic.fit { container-type: size; display: grid; place-items: center; background: var(--edge); }
+.vg-pic-back { position: absolute; inset: -6%; filter: blur(14px) brightness(.45) saturate(.8); }
+.vg-pic.fit > .vg-pic-box { position: relative; box-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+.vg-pic.fit > .vg-pic-box { width: min(100cqw, 100cqh * 16 / 9); height: min(100cqh, 100cqw * 9 / 16); border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .vg-pic-lens { transition-duration: .2s; } }
+
+.vg-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); border: 1px dashed var(--line); border-radius: var(--radius); }
+
+/* The logo sits inside the corner tile; that tile moves its labels out of the logo's way. */
+.vcell.logo-tl .tile .tags { left: calc(var(--logo-w) + 18px); }
+/* bottom left holds the tile's name, so the logo sits just above it */
+.vcell.logo-bl .tile .logo-corner.bl { bottom: 36px; }
+.vcell.logo-tr .tile .swap, .vcell.logo-tr .tile .badge { right: calc(var(--logo-w) + 18px); }
+.vcell.logo-br .vg-enlarge { right: calc(var(--logo-w) + 18px); }
+.vcell .tile .logo-corner { filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }

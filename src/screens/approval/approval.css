@@ -1,0 +1,97 @@
+/* Approval screen (task U5). A light sheet on the dark stage, like the room plan sheet. */
+.appr-scroll { flex: 1; min-height: 0; overflow: auto; }
+.appr-sheet { max-width: 880px; margin: 0 auto; background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 26px 32px 22px; font-size: 13.5px; }
+.appr-sheet h1 { margin: 0; font-size: 22px; }
+.appr-sheet h2 { margin: 0; font-size: 15px; }
+.appr-sheet h3 { margin: 0 0 6px; font-size: 13px; }
+.appr-sheet ul, .appr-sheet ol { margin: 0; padding-left: 20px; }
+.appr-sheet li { margin: 3px 0; }
+.appr-sheet a { color: var(--blue); }
+
+.appr-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.appr-meta { color: #4b5563; margin-top: 4px; }
+.appr-summary { color: #4b5563; font-size: 12.5px; white-space: nowrap; }
+
+.appr-changed { margin: 16px 0 4px; padding: 12px 14px; border: 1px solid #e5a019; border-left-width: 4px; border-radius: 6px; background: #fff7e6; }
+.appr-changed h2 { margin-bottom: 6px; }
+.appr-changed p { margin: 8px 0 0; color: #4b5563; font-size: 12.5px; }
+
+.appr-sec { padding: 14px 0; border-bottom: 1px solid #dde1e6; }
+.appr-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.appr-sec.collapsed .appr-sec-head { margin-bottom: 0; }
+.appr-sec.collapsed .appr-sec-body { display: none; }
+.appr-sec.collapsed h2 { color: #6b7280; }
+.appr-note { color: #6b7280; font-size: 12px; }
+.appr-toggle { border: 1px solid #c4cad2; background: #fff; border-radius: 6px; padding: 2px 10px; font-size: 12px; color: var(--ink); }
+.appr-toggle:hover { border-color: var(--ink); }
+
+.appr-table { width: 100%; border-collapse: collapse; }
+.appr-table th { text-align: left; font-size: 11.5px; font-weight: 700; color: #6b7280; padding: 4px 8px; border-bottom: 1px solid #c4cad2; }
+.appr-table td { padding: 7px 8px; border-bottom: 1px solid #e6e9ed; vertical-align: top; }
+.appr-table tr.bad td { background: #fdecec; }
+.appr-sub { display: block; color: #4b5563; font-size: 12px; margin-top: 2px; }
+.appr-sec > .appr-sec-body > .appr-sub { margin-top: 8px; }
+.appr-none { color: #6b7280; font-size: 12px; }
+
+/* kit pieces drawn for the dark stage, adjusted for paper */
+.appr-sheet .chip { background: #e8ebf0; color: var(--ink); }
+.appr-sheet .assumed { color: #8a5a00; border-color: #c98a00; }
+
+.appr-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.appr-op-group ol { font-size: 13px; }
+.appr-block-role { margin: 0 0 6px; color: #4b5563; font-size: 12px; }
+.appr-network { margin: 0 0 10px; padding: 7px 10px; border-left: 3px solid var(--green); background: #e9f7ef; font-weight: 600; }
+.appr-table tr.chg td, .appr-op-group li.chg { background: #fff7e6; }
+.appr-chg-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; background: #e5a019; color: #2b1d00; vertical-align: middle; }
+.appr-sec-body.only-changed .off { display: none; }
+.appr-note .appr-toggle { margin-left: 6px; }
+.appr-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.appr-sign { padding-top: 16px; color: #374151; }
+.appr-sign p { margin: 0; }
+.appr-line { display: inline-block; width: 220px; border-bottom: 1px solid var(--ink); margin: 0 8px; vertical-align: -3px; }
+
+/* sign-off panel */
+.appr-panel { padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; }
+.appr-counts { display: flex; gap: 6px; flex-wrap: wrap; }
+.appr-form, .appr-signed { display: flex; flex-direction: column; gap: 8px; }
+.appr-form label { font-size: 12px; color: var(--dim); }
+.appr-form input { background: var(--edge); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; color: var(--text); font: inherit; outline: 0; }
+.appr-form input:focus { border-color: var(--blue); }
+.appr-form .btn { text-align: center; }
+.appr-form .hint, .appr-signed .hint { margin: 0; padding: 0; }
+.appr-reason { margin: 0; font-size: 12.5px; color: #ffcf6b; }
+.appr-reason a { color: #9bbcff; }
+.appr-signed b { font-size: 15px; color: var(--green); }
+
+@media (max-width: 760px) {
+  .appr-sheet { padding: 18px 16px; }
+  .appr-lists { grid-template-columns: 1fr; }
+  .appr-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* paper: only the sheet, every section open */
+/* actions in the top bar: the design tool has no meeting toolbar */
+.appr-acts { display: inline-flex; align-items: center; gap: 2px; }
+.appr-act { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; border-radius: 7px; padding: 5px 9px; font-size: 12.5px; white-space: nowrap; }
+.appr-act:hover { background: var(--hover); }
+@media (min-width: 1700px) { .appr-act { font-size: 14px; } }
+
+@media print {
+  @page { margin: 16mm; }
+  html, body, #root { height: auto; background: #fff; }
+  .win:has(.appr-sheet) { height: auto; min-height: 0; overflow: visible; display: block; background: #fff; }
+  .win:has(.appr-sheet) > .top,
+  .win:has(.appr-sheet) > .bar,
+  .win:has(.appr-sheet) .panel { display: none; }
+  .win:has(.appr-sheet) .body, .win:has(.appr-sheet) .stage { display: block; padding: 0; overflow: visible; }
+  .appr-scroll { overflow: visible; }
+  .appr-sheet { max-width: none; padding: 0; border-radius: 0; background: #fff; font-size: 11pt; }
+  .appr-sec.collapsed .appr-sec-body { display: block; }
+  .appr-sec.collapsed h2 { color: var(--ink); }
+  .appr-toggle { display: none; }
+  .appr-sec-body.only-changed .off { display: revert; }
+  .appr-table tr { break-inside: avoid; }
+  .appr-sec-head { break-after: avoid; }
+  .appr-table tr.bad td, .appr-table tr.chg td, .appr-op-group li.chg, .appr-chg-tag, .appr-network, .appr-changed, .badge, .appr-sheet .chip, .appr-sheet .chip i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

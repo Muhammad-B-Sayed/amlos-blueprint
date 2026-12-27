@@ -1,0 +1,18 @@
+/* Trainee's screen: Views side panel and the "left" state. The grid styles live in src/ui/grid/grid.css. */
+.views { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.view { display: grid; grid-template-columns: 82px 1fr; gap: 9px; align-items: center; padding: 5px; border-radius: 8px; background: #2c2e33; }
+.view .tile { height: 46px; border-radius: 5px; }
+.view b { display: block; font-size: 13px; }
+.view span { color: var(--dim); font-size: 11.5px; }
+.view button { border: 0; background: var(--blue); border-radius: 5px; padding: 2px 9px; font-size: 11.5px; margin-top: 2px; }
+.views .btn { width: 100%; }
+
+.v-left { flex: 1; display: grid; place-items: center; text-align: center; }
+.v-left > div { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.v-left b { font-size: 16px; }
+
+/* "Your trainer switched to Briefing", over the top of the stage for two seconds */
+.stage:has(> .v-notice) { position: relative; }
+.v-notice { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 8px 16px; border-radius: 999px; background: rgba(23,24,26,.92); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.45); font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; animation: v-notice 2s ease forwards; }
+@keyframes v-notice { 0% { opacity: 0; transform: translate(-50%, -6px); } 12%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -4px); } }
+@media (prefers-reduced-motion: reduce) { .v-notice { animation: none; } }

@@ -1,0 +1,164 @@
+/* Camera view preview component. Uses theme.css variables and stays inside the dark video-meeting look. */
+
+.cv-root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px 8px;
+  color: var(--text);
+}
+
+.cv-meta {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--dim);
+  min-height: 18px;
+}
+
+.cv-header-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cv-warn-tag {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+}
+
+.cv-frame-wrap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cv-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+}
+
+.cv-empty {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: #121418;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.cv-empty b {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.cv-empty-ic {
+  width: 56px;
+  height: 36px;
+  color: var(--grey);
+  margin-bottom: 4px;
+}
+
+.cv-empty-hint {
+  color: var(--text);
+  font-size: 12px;
+  opacity: 0.82;
+}
+
+.cv-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.cv-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.cv-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.cv-sw {
+  width: 11px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1.5px solid currentColor;
+}
+
+.cv-sw.pass {
+  border-color: var(--green);
+  background: rgba(39, 196, 104, 0.2);
+}
+
+.cv-sw.warn {
+  border-color: var(--amber);
+  background: rgba(242, 176, 30, 0.2);
+}
+
+.cv-sw.fail {
+  border-color: var(--red);
+  background: rgba(229, 56, 59, 0.25);
+}
+
+.cv-sw.ko {
+  border-color: var(--red);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(229, 56, 59, 0.7),
+    rgba(229, 56, 59, 0.7) 2px,
+    rgba(229, 56, 59, 0.15) 2px,
+    rgba(229, 56, 59, 0.15) 4px
+  );
+}
+
+.cv-honesty {
+  text-align: right;
+  color: var(--grey);
+}
+
+.cv-frame-wrap { position: relative; background: #0b0c0e; border-radius: 8px; }
+.cv-model, .cv-svg { position: absolute; inset: 0; pointer-events: none; }
+.cv-model canvas { position: absolute; inset: 0; }
+.cv-frame-wrap[data-preview="diagram"] .cv-model { visibility: hidden; }
+.cv-meta, .cv-foot { padding: 4px 2px; }
+.cv-honesty { color: var(--dim); }

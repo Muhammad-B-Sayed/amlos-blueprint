@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "about": "Room looks for the 3D room. Paths are relative to this file (served at /room3d/). Load colour maps as sRGB, normal and roughness maps as linear. tileFt is the real-world width and height one copy of the texture covers, so repeat = surface size in feet / tileFt. Normal maps are OpenGL style (+Y up), which is what three.js expects. Sources and licences are in CREDITS.md.",
+  "assets": [
+    {
+      "key": "wall_plaster",
+      "kind": "material",
+      "use": "walls",
+      "label": "Painted plaster wall",
+      "tileFt": 6.56,
+      "maps": {
+        "color": "textures/wall_plaster_color.webp",
+        "normal": "textures/wall_plaster_normal.webp"
+      },
+      "roughness": 0.92,
+      "normalScale": 0.6
+    },
+    {
+      "key": "floor_vinyl",
+      "kind": "material",
+      "use": "floor",
+      "label": "Sheet vinyl floor",
+      "tileFt": 6.56,
+      "maps": {
+        "color": "textures/floor_vinyl_color.webp",
+        "roughness": "textures/floor_vinyl_rough.webp"
+      },
+      "roughness": 1.0
+    },
+    {
+      "key": "ceiling_tile",
+      "kind": "material",
+      "use": "ceiling",
+      "label": "Acoustic ceiling tiles, 2 ft grid",
+      "tileFt": 4,
+      "maps": {
+        "color": "textures/ceiling_tile_color.webp",
+        "normal": "textures/ceiling_tile_normal.webp"
+      },
+      "roughness": 0.95,
+      "normalScale": 0.5,
+      "note": "One copy is 2 by 2 tiles. Align the texture origin with a room corner so the grid lines meet the walls cleanly."
+    },
+    {
+      "key": "wood_top",
+      "kind": "material",
+      "use": "furniture tops",
+      "label": "White oak laminate",
+      "tileFt": 1.64,
+      "maps": {
+        "color": "textures/wood_top_color.webp",
+        "roughness": "textures/wood_top_rough.webp"
+      },
+      "roughness": 1.0,
+      "note": "Grain runs along the texture's vertical axis. For a long desk top, rotate the texture so the grain runs along the long side."
+    },
+    {
+      "key": "env_hospital_room",
+      "kind": "environment",
+      "use": "image-based lighting",
+      "label": "Treatment room light map",
+      "file": "env/hospital_room_neutral_1k.hdr",
+      "format": "rgbe-hdr",
+      "width": 1024,
+      "height": 512,
+      "intensity": 1.0,
+      "note": "Load with HDRLoader from three/addons/loaders/HDRLoader.js, set mapping to EquirectangularReflectionMapping, run it through PMREMGenerator.fromEquirectangular and use it as scene.environment only. Do not show it as the background: it is a different room. Colour cast neutralised to a plain white light."
+    },
+    {
+      "key": "model_metal_desk",
+      "kind": "model",
+      "use": "instructor or console desk",
+      "label": "Metal office desk",
+      "file": "models/metal_office_desk.glb",
+      "scaleToFeet": 3.28084,
+      "sizeFt": { "x": 6.56, "y": 2.58, "z": 3.11 },
+      "note": "glTF axes and metres: scale by scaleToFeet. sizeFt is width (x), height (y up), depth (z) after scaling. The front faces +z, origin at the floor centre."
+    },
+    {
+      "key": "model_drawer_cabinet",
+      "kind": "model",
+      "use": "storage against a wall",
+      "label": "Drawer cabinet with open shelves",
+      "file": "models/drawer_cabinet.glb",
+      "scaleToFeet": 3.28084,
+      "sizeFt": { "x": 3.74, "y": 6.17, "z": 1.6 },
+      "note": "glTF axes and metres: scale by scaleToFeet. The front faces +z, origin at the floor centre."
+    },
+    {
+      "key": "model_wall_clock",
+      "kind": "model",
+      "use": "wall decoration",
+      "label": "Wall clock",
+      "file": "models/wall_clock.glb",
+      "scaleToFeet": 3.28084,
+      "sizeFt": { "x": 1.05, "y": 1.05, "z": 0.15 },
+      "note": "glTF axes and metres: scale by scaleToFeet. The face points +z. The origin is the centre of its back, so put the origin on the wall surface."
+    }
+  ],
+  "modelLoading": "The models use EXT_meshopt_compression, KHR_mesh_quantization and EXT_texture_webp. Load with GLTFLoader and setMeshoptDecoder(MeshoptDecoder) from three/addons/libs/meshopt_decoder.module.js (bundled, no network call). No Draco."
+}

@@ -1,0 +1,100 @@
+/* Room control app (U4). Everything is scoped under .rc. */
+.rc .stage { overflow: auto; gap: 10px; container-type: inline-size; }
+
+/* the live part: what viewers see, with the cameras under it, or beside it when there is room */
+.rc-live { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.rc-live-main { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.rc-live-side { flex: none; display: flex; flex-direction: column; gap: 10px; }
+@container (min-width: 900px) {
+  .rc-live { flex-direction: row; gap: 14px; }
+  .rc-live-side { width: clamp(300px, 24cqw, 400px); }
+  .rc-live-side .rc-cams { grid-template-columns: 1fr; }
+  .rc-live-side .rc-section .hint { flex-basis: 100%; padding: 0; }
+}
+
+/* Mode buttons: big targets for a tablet beside the bed */
+.rc-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; flex: none; }
+.rc-mode { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--tile); text-align: left; }
+.rc-mode:hover { border-color: var(--dim); }
+.rc-mode.on { background: var(--blue); border-color: var(--blue); }
+.rc-mode-label { font-size: 18px; font-weight: 700; }
+.rc-mode small { font-size: 12px; color: var(--dim); }
+.rc-mode.on small { color: #f2f6ff; }
+.rc-mode.on .rc-mode-sum { opacity: 1; }
+.rc-mode .rc-mode-sum { opacity: .85; }
+
+/* section headings on the stage */
+.rc-section { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; flex: none; }
+.rc-section h2 { margin: 4px 0 0; font-size: 14px; }
+.rc-perm { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--raised); font-size: 12.5px; }
+.rc-perm.arrange, .rc-perm.choose { color: #bcd0ff; }
+
+/* trainee preview: takes the height left over, so Mode buttons and camera rows always fit */
+.rc-preview { flex: 1 1 0; min-height: 150px; container-type: size; pointer-events: none; }
+/* 16 by 9 when the space is wide, and up to 4 by 3 when it is tall, so a narrow window is not left half empty */
+.rc-preview-frame { width: min(100cqw, (100cqh - 12px) * 16 / 9 + 12px); height: min(100cqh, (100cqw - 12px) * 3 / 4 + 12px); background: var(--edge); border-radius: var(--radius); padding: 6px; }
+
+/* camera rows */
+.rc-cams { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px; flex: none; }
+.rc-cam { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 12px; padding: 6px 12px 6px 6px; background: var(--bar); border: 1px solid var(--line); border-radius: var(--radius); }
+.rc-cam.idle { opacity: .7; }
+.rc-still { width: 84px; aspect-ratio: 16 / 9; }
+/* the camera panel grows with the window, so the preview beside it keeps a 16 by 9 shape */
+.rc .panel { width: clamp(300px, 26vw, 440px); }
+.rc-still .tile { width: 100%; height: 100%; }
+.rc-still .tile .name { font-size: 11px; padding: 1px 5px; left: 3px; bottom: 3px; }
+.rc-still-none { width: 100%; height: 100%; display: grid; place-items: center; background: var(--tile); border-radius: var(--radius); color: var(--dim); }
+.rc-cam-text { display: flex; flex-direction: column; min-width: 0; }
+.rc-cam-text span { color: var(--dim); font-size: 13px; }
+.rc-cam-zoom { display: flex; flex-direction: column; align-items: flex-end; }
+.rc-cam-zoom b { font-size: 18px; }
+.rc-cam-zoom small { color: var(--dim); font-size: 12px; }
+
+/* fix panel */
+.rc-fixes { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.rc-fix { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.rc-fix-head { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 10px; }
+.rc-fix-name { display: flex; flex-direction: column; min-width: 0; }
+.rc-fix-name span { color: #c6c9d0; font-size: 13px; }
+.rc-fixes .hint { font-size: 13px; color: #c6c9d0; }
+.rc-narrow-only { display: none; }
+.rc-fix-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rc-big { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #555962; border-radius: 8px; background: var(--raised); font-weight: 700; }
+.rc-big:hover { border-color: var(--text); }
+.rc-big.sq { width: 44px; padding: 0; }
+.rc-big[disabled] { opacity: .4; cursor: not-allowed; }
+.rc-done { display: inline-flex; align-items: center; gap: 4px; color: var(--green); font-size: 12px; }
+.rc-done.going { color: var(--dim); }
+.rc-zoom-now { display: flex; flex-direction: column; align-items: center; min-width: 52px; }
+.rc-zoom-now b { font-size: 16px; }
+.rc-zoom-now small { color: var(--dim); font-size: 12px; }
+.rc-fixes > .hint { margin: 0; }
+
+@media (min-width: 1700px) {
+  .rc-fix-name span, .rc-mode small { font-size: 14px; }
+  .rc-still { width: 112px; }
+  .rc-fix-head { grid-template-columns: 112px 1fr auto; }
+  .rc-section h2 { font-size: 16px; }
+  .rc-perm { font-size: 14px; }
+}
+
+/* phone width: stack the panel under the stage and let the page scroll */
+@media (max-width: 720px) {
+  .rc-narrow-only { display: contents; }
+  .rc .panel { width: 100%; }
+  .rc .win { height: auto; min-height: 100vh; overflow: visible; }
+  .rc .body { flex-direction: column; }
+  .rc .stage { overflow: visible; padding: 10px 16px; }
+  .rc .panel { width: 100%; border-left: 0; border-top: 1px solid var(--edge); }
+  .rc .panel .panel-body { overflow: visible; }
+  .rc .top .sub { display: none; }
+  .rc .bar { position: sticky; bottom: 0; z-index: 5; }
+  .rc-preview { flex: none; min-height: 0; container-type: normal; aspect-ratio: 16 / 9; }
+  .rc-preview-frame { width: 100%; height: 100%; }
+  .rc-mode { min-height: 64px; }
+  .rc-cam { grid-template-columns: 72px 1fr auto; gap: 10px; }
+  .rc-still { width: 72px; }
+}
+@media (max-width: 480px) {
+  .rc .top .r .chip:first-child { display: none; }
+}
